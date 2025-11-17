@@ -1,0 +1,95 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f7f7f7;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Hide overflowing confetti */
+}
+
+.birthday-card {
+    background: linear-gradient(135deg, #ffc400, #ff8c00); /* Gold/Orange Gradient */
+    color: white;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    transform: scale(0.8); /* Start slightly smaller */
+    animation: scaleIn 1s ease-out forwards;
+}
+
+@keyframes scaleIn {
+    to {
+        transform: scale(1);
+    }
+}
+
+.message-container {
+    padding: 20px;
+}
+
+.main-message {
+    font-size: 3em;
+    margin: 0 0 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.8;
+    }
+}
+
+.recipient {
+    font-size: 2em;
+    margin: 0 0 5px;
+    letter-spacing: 2px;
+}
+
+.title {
+    font-size: 1.2em;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Confetti Styling and Animation */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none; /* Allows clicking through */
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00; /* Placeholder color */
+    opacity: 0;
+    border-radius: 2px;
+    transform: rotate(0deg);
+}
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 110%;
+        opacity: 0.5;
+        transform: rotate(1080deg);
+    }
+}
